@@ -1,420 +1,228 @@
-# \# VeriClaim AI — ENIADIST
+# VeriClaim AI V4 — ENIADIST
 
-# 
+## HackShield Graduate Hackathon 2026 — Data & AI Challenge
 
-# \## HackShield Graduate Hackathon 2026 — Data \& AI Challenge
+**Équipe :** ENIADIST  
+**Branche :** BRANCH_SQUAD_ENIADIST  
+**Version finale :** V4
 
-# 
+## 1. Présentation du projet
 
-# \*\*Équipe :\*\* ENIADIST  
+VeriClaim AI est un prototype intelligent d'aide à la décision pour le traitement des sinistres automobiles, combinant l'analyse multimodale, la détection des dommages, la recherche contractuelle et l'identification des signaux de fraude.
 
-# \*\*Membres :\*\* Oualid BOUTAYEB, Mohammed TAHRI  
+La solution repose sur trois modules IA :
 
-# \*\*Branche :\*\* `BRANCH\_SQUAD\_ENIADIST`  
+- **Computer Vision :** YOLOv8n entraîné sur VehiDE pour détecter sept catégories de dommages automobiles.
+- **Fraud Detection :** CatBoost avec calibration des scores et explicabilité SHAP.
+- **Contract Retrieval :** Sentence Transformers et recherche sémantique multilingue des clauses contractuelles.
 
-# \*\*Version :\*\* V4
+Nos contributions complémentaires sont :
 
-# 
+- **CrossCheck :** détection des contradictions entre les preuves.
+- **Evidence Graph :** visualisation des relations entre preuves, contradictions et décisions.
+- **Smart Human Review :** recommandations ciblées pour accompagner les experts.
+- **EvidenceStore :** centralisation des preuves structurées et traçabilité des décisions.
 
-# \## 1. Présentation du projet
+## 2. Checklist de rendu
 
-# 
+- [x] Dépôt lisible avec instructions d'installation.
+- [x] Prototype exécutable sur des dossiers complets.
+- [x] Schéma et contrat de l'EvidenceStore.
+- [x] Décisions avec citations vérifiables.
+- [x] Score de risque et explication des signaux de fraude.
+- [x] Gestion des erreurs et des cas de revue humaine.
+- [x] Évaluation avec protocole et résultats mesurables.
+- [x] Documentation des limites, coûts, latence et risques.
+- [x] Rapport scientifique PDF.
+- [x] Vidéo de démonstration fournie.
+- [ ] Contrôle final de la confidentialité du dépôt et de l'accessibilité de la vidéo.
 
-# VeriClaim AI est un prototype intelligent d'aide à la décision pour le traitement des sinistres automobiles. Il combine l'analyse multimodale, la recherche contractuelle, la détection des signaux de fraude et un moteur de décision explicable et traçable.
+## 3. Installation et exécution
 
-# 
+Depuis la racine du dépôt :
 
-# Notre approche repose sur trois modules IA :
+```bash
+python -m pip install -r solution/requirements.txt
+```
 
-# 
+Lancer l'application :
 
-# \- \*\*Computer Vision :\*\* YOLOv8n entraîné sur VehiDE pour détecter sept catégories de dommages automobiles.
+```bash
+python -m streamlit run solution/app.py
+```
 
-# \- \*\*Fraud Detection :\*\* CatBoost avec calibration des scores et explicabilité SHAP, évalué sur des données historiques.
+Adresse locale : http://localhost:8501
 
-# \- \*\*Contract Retrieval :\*\* Sentence Transformers et recherche sémantique multilingue pour retrouver les clauses contractuelles pertinentes.
+Exécuter les tests :
 
-# 
+```bash
+python -m unittest discover -s solution/tests -v
+```
 
-# Notre contribution repose également sur trois composants complémentaires :
+Évaluer les dossiers synthétiques :
 
-# 
+```bash
+python solution/evaluate.py
+```
 
-# \- \*\*CrossCheck :\*\* détection des contradictions entre les différentes sources d'information.
+## 4. Architecture fonctionnelle
 
-# \- \*\*Evidence Graph :\*\* représentation graphique des relations entre preuves, contradictions et décisions.
+Le système reçoit les informations du sinistre, extrait et structure les preuves, recherche les clauses contractuelles pertinentes, détecte les contradictions et produit une proposition de décision justifiée.
 
-# \- \*\*Smart Human Review :\*\* recommandations ciblées pour accompagner l'expert dans la vérification des dossiers.
+Le moteur métier exploite les preuves structurées et les règles contractuelles. Les modules IA apportent des informations complémentaires sans remplacer la validation humaine.
 
-# 
+## 5. Résultats expérimentaux
 
-# \## 2. Checklist de rendu
+### Moteur de décision
 
-# 
+| Indicateur | Résultat |
+|---|---:|
+| Tests logiciels réussis | 8/8 |
+| Dossiers synthétiques conformes | 4/4 |
+| Exactitude sur les cas fournis | 100 % |
+| Taux de revue humaine | 50 % |
+| Latence moyenne du moteur métier | 2,23 ms |
+| Coût API mesuré | 0 EUR |
 
-# \- \[x] Dépôt lisible avec instructions d'installation.
+Ces résultats concernent uniquement les quatre dossiers synthétiques officiels. Ils ne représentent pas une mesure de performance en production.
 
-# \- \[x] Prototype exécutable sur des dossiers complets.
+La latence mesurée concerne le moteur métier et non l'ensemble des modules IA. Le coût API nul n'inclut pas les ressources matérielles et les coûts d'exploitation.
 
-# \- \[x] Schéma et contrat de l'EvidenceStore.
+### Computer Vision — YOLOv8n
 
-# \- \[x] Décisions accompagnées de citations vérifiables.
+| Indicateur | Résultat sur test |
+|---|---:|
+| Images évaluées | 2 322 |
+| Précision | 26,50 % |
+| Rappel | 18,14 % |
+| mAP@50 | 15,16 % |
+| mAP@50-95 | 8,04 % |
+| Temps d'inférence GPU par image | 3,4 ms |
 
-# \- \[x] Score de risque et explication des signaux de fraude.
+Le modèle visuel reste expérimental et ses performances nécessitent des améliorations. Ses prédictions ne déterminent pas seules une décision.
 
-# \- \[x] Gestion des erreurs, contradictions et revues humaines.
+### Fraud Detection — CatBoost
 
-# \- \[x] Évaluation avec protocole expérimental et résultats chiffrés.
+Résultats de la version initiale sur 3 130 observations de test :
 
-# \- \[x] Documentation des limites, coûts, latence et risques.
+| Indicateur | Résultat |
+|---|---:|
+| ROC-AUC | 68,86 % |
+| Average Precision | 12,56 % |
+| Précision | 9,01 % |
+| Rappel | 75,38 % |
+| F1-score | 16,10 % |
+| Vrais positifs | 147 |
+| Faux positifs | 1 484 |
+| Faux négatifs | 48 |
 
-# \- \[x] Rapport scientifique PDF.
+Une deuxième version optimisée de CatBoost est également fournie dans les artefacts du projet.
 
-# \- \[ ] Présentation enregistrée de 5 à 8 minutes.
+Le module historique reste indépendant des dossiers synthétiques lorsque les variables nécessaires ne sont pas disponibles. Le score heuristique de CrossCheck ne constitue pas une probabilité de fraude.
 
-# \- \[ ] Vérification finale de l'absence de données personnelles et de secrets dans le dépôt.
+### Contract Retrieval — Sentence Transformers
 
-# 
+| Indicateur | Résultat |
+|---|---:|
+| Requêtes synthétiques de test | 12 |
+| Hit@1 | 83,33 % |
+| Recall@2 | 91,67 % |
+| MRR | 91,67 % |
 
-# \## 3. Installation et exécution
+Trois approches ont été comparées : TF-IDF, recherche sémantique et recherche hybride. La méthode sémantique a été retenue sur l'ensemble de développement.
 
-# 
+La recherche est extractive : les clauses sont citées directement, sans génération de clauses inventées. Les résultats concernent un corpus contractuel synthétique limité.
 
-# Depuis la racine du dépôt :
+## 6. Démonstration finale
 
-# 
+**Vidéo officielle de démonstration :**
 
-# ```bash
+[Regarder la démonstration VeriClaim AI V4](https://drive.google.com/file/d/1En_lrqgSncQX3fct6vn7-QN6HfnZa_le/view?usp=sharing)
 
-# pip install -r solution/requirements.txt
+Le parcours de démonstration comprend :
 
-# ```
+1. Présentation du tableau de bord.
+2. Analyse d'un dossier de sinistre.
+3. Création d'un nouveau dossier et import de documents.
+4. Extraction et structuration des preuves.
+5. Analyse visuelle des dommages automobiles.
+6. Recherche des clauses contractuelles.
+7. Détection des contradictions avec CrossCheck.
+8. Visualisation de l'Evidence Graph.
+9. Proposition de décision et recommandations de revue humaine.
+10. Présentation des performances et des limites.
 
-# 
+## 7. Questions de soutenance
 
-# Lancement de l'application :
+### Quelle partie est déterministe et quelle partie est probabiliste ?
 
-# 
+La validation des dossiers, les règles contractuelles, les contrôles de cohérence et le moteur de décision sont déterministes.
 
-# ```bash
+La vision, la classification historique de fraude et la recherche sémantique utilisent des modèles statistiques ou neuronaux.
 
-# python -m streamlit run solution/app.py
+### Comment empêcher l'arbitre d'utiliser une pièce brute ?
 
-# ```
+L'architecture sépare l'extraction des informations du moteur de décision. Les informations pertinentes sont structurées dans l'EvidenceStore avant leur exploitation par le moteur métier.
 
-# 
+### Comment détecter une citation inventée ?
 
-# L'application est accessible sur http://localhost:8501.
+Les identifiants cités sont vérifiés par rapport aux preuves disponibles dans l'EvidenceStore. Les références inexistantes doivent être rejetées explicitement.
 
-# 
+### Quels cas doivent être transmis à un humain ?
 
-# Exécution des tests :
+- Documents indispensables manquants.
+- Contradictions importantes entre les preuves.
+- Incohérences temporelles ou financières.
+- Informations contractuelles insuffisantes.
+- Signaux de fraude nécessitant une investigation.
 
-# 
+Un signal de fraude ne constitue jamais à lui seul une preuve de fraude.
 
-# ```bash
+### Qu'avons-nous mesuré et quelles erreurs restent non mesurées ?
 
-# python -m unittest discover -s solution/tests -v
+Nous avons évalué les performances des trois modules IA, la conformité des décisions sur les dossiers synthétiques, les erreurs de classification et la latence du moteur métier.
 
-# ```
+La généralisation sur des dossiers réels, les biais potentiels et les performances complètes en production restent à mesurer.
 
-# 
+## 8. Limites et améliorations futures
 
-# Évaluation des dossiers synthétiques :
+- Amélioration des performances de détection visuelle.
+- Réduction des faux positifs du modèle historique de fraude.
+- Extension du corpus contractuel.
+- Intégration de l'OCR pour les PDF scannés.
+- Évaluation sur davantage de dossiers autorisés et représentatifs.
+- Renforcement de la sécurité et de la validation humaine.
+- Mesure de la latence complète du pipeline multimodal.
 
-# 
+## 9. Livrables
 
-# ```bash
+| Livrable | Emplacement |
+|---|---|
+| Application V4 | [Application](solution/app.py) |
+| Documentation principale | [README.md](README.md) |
+| Documentation technique | [README technique](solution/README.md) |
+| Notebooks | [Notebooks](solution/notebooks/) |
+| Modèles IA | [Artefacts](solution/artifacts/) |
+| Tests | [Tests logiciels](solution/tests/) |
+| Résultats | [Résultats expérimentaux](solution/results/) |
+| Schéma EvidenceStore | [Contrats](contracts/) |
+| Rapport scientifique | [Rapport PDF](solution/VeriClaim_Rapport_ENIADIST.pdf) |
+| Démonstration | [Vidéo Google Drive](https://drive.google.com/file/d/1En_lrqgSncQX3fct6vn7-QN6HfnZa_le/view?usp=sharing) |
 
-# python solution/evaluate.py
+## 10. Confidentialité et responsabilité
 
-# ```
+Le prototype est destiné exclusivement à l'expérimentation et à la démonstration.
 
-# 
+Les dossiers de démonstration sont synthétiques. Les données externes utilisées pour les expériences doivent respecter leurs conditions d'utilisation.
 
-# \## 4. Résultats expérimentaux
+Aucune clé API, aucun mot de passe et aucune donnée personnelle de client ne doivent être publiés.
 
-# 
+Le rapport nominatif contenant les coordonnées des participants est destiné aux organisateurs. La version publique du rapport doit être anonymisée.
 
-# \### Moteur de décision
+Aucun paiement ni refus réel d'indemnisation n'est automatisé. Les résultats des modèles constituent des éléments d'aide à la décision et non des preuves définitives.
 
-# 
+---
 
-# | Indicateur | Résultat |
-
-# |---|---:|
-
-# | Tests logiciels réussis | 8/8 |
-
-# | Dossiers synthétiques conformes | 4/4 |
-
-# | Exactitude sur les quatre cas fournis | 100 % |
-
-# | Taux de revue humaine | 50 % |
-
-# | Latence moyenne du moteur métier | 2,23 ms |
-
-# | Coût API mesuré | 0 EUR |
-
-# 
-
-# Ces résultats concernent les quatre dossiers synthétiques officiels. Ils ne constituent pas une validation en conditions réelles.
-
-# 
-
-# La latence indiquée ne représente pas le temps complet d'inférence des trois modules IA.
-
-# 
-
-# \### Computer Vision — YOLOv8n
-
-# 
-
-# | Indicateur | Résultat sur test |
-
-# |---|---:|
-
-# | Images évaluées | 2 322 |
-
-# | Précision | 26,50 % |
-
-# | Rappel | 18,14 % |
-
-# | mAP@50 | 15,16 % |
-
-# | mAP@50-95 | 8,04 % |
-
-# | Temps d'inférence GPU par image | 3,4 ms |
-
-# 
-
-# Le modèle visuel reste expérimental. Ses prédictions constituent des indices complémentaires et ne doivent pas déterminer seules une décision d'indemnisation.
-
-# 
-
-# \### Détection de fraude — CatBoost
-
-# 
-
-# Résultats de la version initiale sur 3 130 observations de test :
-
-# 
-
-# | Indicateur | Résultat |
-
-# |---|---:|
-
-# | ROC-AUC | 68,86 % |
-
-# | Average Precision | 12,56 % |
-
-# | Précision | 9,01 % |
-
-# | Rappel | 75,38 % |
-
-# | F1-score | 16,10 % |
-
-# 
-
-# Une deuxième version optimisée de CatBoost est également fournie, avec ses propres résultats et son analyse des seuils.
-
-# 
-
-# Le modèle historique présente un nombre important de faux positifs. Il est donc réservé à un usage expérimental de priorisation et ne constitue pas une preuve de fraude.
-
-# 
-
-# \### Recherche contractuelle — Sentence Transformers
-
-# 
-
-# | Indicateur | Résultat |
-
-# |---|---:|
-
-# | Requêtes synthétiques de test | 12 |
-
-# | Hit@1 | 83,33 % |
-
-# | Recall@2 | 91,67 % |
-
-# | MRR | 91,67 % |
-
-# 
-
-# Les méthodes TF-IDF, sémantique et hybride ont été comparées. La recherche sémantique a été retenue à partir des résultats de développement.
-
-# 
-
-# \## 5. Format de démonstration
-
-# 
-
-# La démonstration présente :
-
-# 
-
-# 1\. Le tableau de bord VeriClaim AI V4.
-
-# 2\. Les dossiers synthétiques fournis par les organisateurs.
-
-# 3\. La création d'un nouveau sinistre et l'import de documents.
-
-# 4\. L'analyse des dommages automobiles.
-
-# 5\. La recherche des clauses contractuelles.
-
-# 6\. Les preuves structurées dans l'EvidenceStore.
-
-# 7\. La détection des contradictions avec CrossCheck.
-
-# 8\. Le graphe explicable Evidence Graph.
-
-# 9\. Les décisions proposées et les recommandations de revue humaine.
-
-# 10\. Les performances et limites des modules IA.
-
-# 
-
-# \*\*Vidéo :\*\* `solution/demo/VeriClaim\_ENIADIST\_Demo.mp4`
-
-# 
-
-# \## 6. Questions de soutenance
-
-# 
-
-# \### Quelle partie est déterministe et quelle partie est probabiliste ?
-
-# 
-
-# La validation des dossiers, les contrôles de dates et de montants, les règles contractuelles et le moteur de décision sont déterministes.
-
-# 
-
-# La détection visuelle, le score CatBoost et la recherche sémantique utilisent des modèles statistiques ou neuronaux.
-
-# 
-
-# \### Comment empêcher l'arbitre d'utiliser une pièce brute ?
-
-# 
-
-# Les informations extraites des documents sont structurées dans l'EvidenceStore. Le principe architectural consiste à séparer l'extraction des preuves du moteur de décision, afin que celui-ci exploite uniquement les preuves structurées.
-
-# 
-
-# \### Comment détecter une citation inventée ?
-
-# 
-
-# Les identifiants de preuves utilisés dans les décisions sont vérifiés par rapport aux identifiants existants dans l'EvidenceStore. Des tests de validation vérifient notamment la présence des références citées.
-
-# 
-
-# \### Quels cas doivent être transmis à un humain ?
-
-# 
-
-# \- Documents ou preuves indispensables manquants.
-
-# \- Contradictions significatives entre les documents.
-
-# \- Dates incohérentes.
-
-# \- Montants déclarés incompatibles avec le devis.
-
-# \- Informations contractuelles insuffisantes.
-
-# \- Signaux de fraude nécessitant une investigation.
-
-# 
-
-# Un signal de fraude ne constitue jamais, à lui seul, une justification de refus.
-
-# 
-
-# \### Qu'avons-nous mesuré et quelles erreurs restent non mesurées ?
-
-# 
-
-# Nous avons mesuré les performances de détection visuelle, de classification de fraude, de recherche contractuelle et de décision sur les dossiers synthétiques.
-
-# 
-
-# La généralisation à des dossiers réels, les nouveaux types de fraude, les biais potentiels et les performances en production restent à évaluer.
-
-# 
-
-# \## 7. Limites et améliorations futures
-
-# 
-
-# \- Amélioration de YOLO par entraînement prolongé et optimisation des données.
-
-# \- Réduction des faux positifs du modèle de fraude.
-
-# \- Validation sur des données d'assurance représentatives et autorisées.
-
-# \- Extension de la recherche contractuelle à des contrats complexes.
-
-# \- Prise en charge des PDF scannés par OCR.
-
-# \- Évaluation de bout en bout sur un ensemble de dossiers plus important.
-
-# \- Intégration d'un système sécurisé de validation par un expert humain.
-
-# 
-
-# \## 8. Livrables
-
-# 
-
-# | Livrable | Emplacement |
-
-# |---|---|
-
-# | Application V4 | \[solution/app.py](solution/app.py) |
-
-# | Documentation | \[README.md](README.md) |
-
-# | Documentation technique | \[solution/README.md](solution/README.md) |
-
-# | Notebooks | \[solution/notebooks/](solution/notebooks/) |
-
-# | Modèles et résultats IA | \[solution/artifacts/](solution/artifacts/) |
-
-# | Tests logiciels | \[solution/tests/](solution/tests/) |
-
-# | Résultats expérimentaux | \[solution/results/](solution/results/) |
-
-# | Contrat EvidenceStore | \[contracts/](contracts/) |
-
-# | Rapport scientifique | \[Rapport PDF](solution/VeriClaim\_Rapport\_ENIADIST.pdf) |
-
-# | Démonstration vidéo | `solution/demo/VeriClaim\_ENIADIST\_Demo.mp4` |
-
-# 
-
-# \## 9. Confidentialité et responsabilité
-
-# 
-
-# Le prototype est destiné exclusivement à l'expérimentation et à la démonstration. Aucun paiement ni refus réel d'indemnisation n'est automatisé.
-
-# 
-
-# Les données utilisées pour la démonstration doivent être synthétiques ou autorisées et anonymisées. Les secrets et les clés API ne doivent jamais être publiés.
-
-# 
-
-# \---
-
-# 
-
-# \*\*VeriClaim AI — ENIADIST\*\*  
-
-# HackShield Graduate Hackathon 2026  
-
-# Explainable AI for Insurance Claims
-
+**VeriClaim AI — ENIADIST**  
+**HackShield Graduate Hackathon 2026**  
+Explainable AI for Insurance Claims
