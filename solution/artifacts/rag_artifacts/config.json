@@ -1,0 +1,8 @@
+{
+  "model_id": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "method": "semantic",
+  "semantic_threshold": 0.32580846548080444,
+  "source": "https://raw.githubusercontent.com/BendaoudHamza/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge/main/data/synthetic-dataset/contracts/auto-policy-synthetic.md",
+  "rrf_k": 10,
+  "top_k": 2
+}

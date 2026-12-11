@@ -1,0 +1,13 @@
+{
+  "method": "semantic",
+  "test_queries": 12,
+  "hit1": 0.8333333333333334,
+  "recall2": 0.9166666666666666,
+  "mrr": 0.9166666666666666,
+  "relevant_acceptance_test": 1.0,
+  "out_of_scope_rejection_test": 1.0,
+  "latency_mean_ms": 116.30395024999984,
+  "latency_p95_ms": 335.4083990500185,
+  "external_api_cost_eur": 0,
+  "contract_sha256": "b6cbb4cb10a143c7ccc60ef38c4979aba9ba069db5145b78f89c76cc9235aaed"
+}

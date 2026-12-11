@@ -1,0 +1,19 @@
+{
+  "features": [
+    "Make",
+    "AccidentArea",
+    "PolicyType",
+    "VehicleCategory",
+    "VehiclePrice",
+    "Deductible",
+    "Days_Policy_Accident",
+    "Days_Policy_Claim",
+    "PastNumberOfClaims",
+    "AgeOfVehicle",
+    "PoliceReportFiled",
+    "WitnessPresent",
+    "BasePolicy"
+  ],
+  "threshold": 0.09233022998714396,
+  "model": "CatBoost_d6"
+}

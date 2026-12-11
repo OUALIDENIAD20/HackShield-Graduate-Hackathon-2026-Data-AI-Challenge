@@ -1,0 +1,43 @@
+{
+  "rows": [
+    {
+      "claim_id": "CLM-SYN-001",
+      "decision": "covered",
+      "route": "automatic",
+      "risk": "low",
+      "ok": true,
+      "latency_ms": 2.48
+    },
+    {
+      "claim_id": "CLM-SYN-002",
+      "decision": "undetermined",
+      "route": "human_review",
+      "risk": "unknown",
+      "ok": true,
+      "latency_ms": 1.1
+    },
+    {
+      "claim_id": "CLM-SYN-003",
+      "decision": "undetermined",
+      "route": "fraud_review",
+      "risk": "high",
+      "ok": true,
+      "latency_ms": 2.0
+    },
+    {
+      "claim_id": "CLM-SYN-004",
+      "decision": "not_covered",
+      "route": "automatic",
+      "risk": "low",
+      "ok": true,
+      "latency_ms": 0.96
+    }
+  ],
+  "summary": {
+    "cases": 4,
+    "correct": 4,
+    "human_review_rate": 0.5,
+    "mean_latency_ms": 1.64,
+    "api_cost_eur": 0
+  }
+}

@@ -1,0 +1,13 @@
+query,expected,top1,top2,hit1,recall2,mrr
+Le choc de stationnement est survenu pendant la validité du contrat,C-01,C-01,"C-01,C-04",1.0,1.0,1.0
+"Aucune collision, le moteur est tombé en panne",C-02,C-02,"C-02,C-01",1.0,1.0,1.0
+Le client ne fournit aucune preuve des dégâts,C-03,C-02,"C-02,C-03",0.0,1.0,0.5
+Les dates du devis et du récit ne concordent pas,C-04,C-04,"C-04,C-03",1.0,1.0,1.0
+Quel montant retirer avant le versement de l’indemnité ?,C-05,C-05,"C-05,C-03",1.0,1.0,1.0
+Accident reported after the policy expired,C-01,C-01,"C-01,C-02",1.0,1.0,1.0
+Does a missing photograph establish fraud?,C-03,C-04,"C-04,C-03",0.0,1.0,0.5
+Material discrepancies with previous claim history,C-04,C-04,"C-04,C-03",1.0,1.0,1.0
+A fraud indicator is not conclusive evidence of fraud,C-04,C-04,"C-04,C-03",1.0,1.0,1.0
+Repair payment for an accepted claim after excess,C-05,C-05,"C-05,C-03",1.0,1.0,1.0
+Is collision covered and how is the deductible applied?,"C-01,C-05",C-01,"C-01,C-02",1.0,0.5,1.0
+Missing evidence and contradictory repair estimate dates,"C-03,C-04",C-04,"C-04,C-01",1.0,0.5,1.0

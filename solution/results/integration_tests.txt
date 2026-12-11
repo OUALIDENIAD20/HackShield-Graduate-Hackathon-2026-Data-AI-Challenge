@@ -1,0 +1,13 @@
+test_abstain (test_integration.Integration.test_abstain) ... ok
+test_four (test_integration.Integration.test_four) ... ok
+test_graph (test_integration.Integration.test_graph) ... ok
+test_citations_exist (test_pipeline.Degraded.test_citations_exist) ... ok
+test_inflated_amount (test_pipeline.Degraded.test_inflated_amount) ... ok
+test_invalid_date (test_pipeline.Degraded.test_invalid_date) ... ok
+test_missing_file (test_pipeline.Degraded.test_missing_file) ... ok
+test_unknown_policy (test_pipeline.Degraded.test_unknown_policy) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.038s
+
+OK

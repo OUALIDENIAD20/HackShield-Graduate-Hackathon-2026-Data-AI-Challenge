@@ -1,0 +1,38 @@
+{
+  "source": "https://www.kaggle.com/datasets/shivamb/vehicle-claim-fraud-detection",
+  "csv_sha256": "8b6aa59764ef4f8b058598d3e8f325ef3623f52f4b1cd4ef946baebb5ccfa9a6",
+  "seed": 42,
+  "features": [
+    "Make",
+    "AccidentArea",
+    "PolicyType",
+    "VehicleCategory",
+    "VehiclePrice",
+    "Deductible",
+    "Days_Policy_Accident",
+    "Days_Policy_Claim",
+    "PastNumberOfClaims",
+    "AgeOfVehicle",
+    "PoliceReportFiled",
+    "WitnessPresent",
+    "BasePolicy"
+  ],
+  "split_counts": {
+    "train": 8990,
+    "cal": 1610,
+    "val": 1690,
+    "test": 3130
+  },
+  "versions": {
+    "sklearn": "1.6.1",
+    "catboost": "1.2.10",
+    "pandas": "2.2.3"
+  },
+  "limitations": [
+    "Historical external dataset; no AXA validation",
+    "Grouped random split, not temporal validation",
+    "No automatic denial",
+    "Missing or unknown inputs: abstain",
+    "SHAP explains raw score, not calibrated score"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "claim_id": "RAG-DEMO-SYNTHETIC",
+  "domain": "auto",
+  "evidences": [
+    {
+      "evidence_id": "ev-contract-c-01",
+      "source_type": "contract",
+      "source_ref": "data/synthetic-dataset/contracts/auto-policy-synthetic.md#C-01",
+      "claim": "Collision damage is covered when the incident occurs between the policy effective dates and the reported damage is consistent with the declared event.",
+      "confidence": 1.0,
+      "attributes": {
+        "clause_id": "C-01",
+        "retrieval_score": 0.6672105193138123,
+        "applicability": "unverified"
+      }
+    },
+    {
+      "evidence_id": "ev-contract-c-02",
+      "source_type": "contract",
+      "source_ref": "data/synthetic-dataset/contracts/auto-policy-synthetic.md#C-02",
+      "claim": "Mechanical failure without an insured collision is excluded from `collision_damage` coverage.",
+      "confidence": 1.0,
+      "attributes": {
+        "clause_id": "C-02",
+        "retrieval_score": 0.6304946541786194,
+        "applicability": "unverified"
+      }
+    }
+  ],
+  "fraud": {
+    "score": 0.0,
+    "signals": []
+  },
+  "consistency": {
+    "status": "ambiguous",
+    "issues": [
+      "RAG-only demo; fraud and applicability not evaluated"
+    ]
+  }
+}
